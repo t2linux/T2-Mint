@@ -45,8 +45,8 @@ IF "%flavinput%"=="1" (
     )
 )
 
-SET iso=linuxmint-22.3-%flavour%-%latestkver%-t2-noble
-SET ver=Linux Mint 22.3 "Zena" - %flavourcap% Edition
+SET iso=linuxmint-27-%flavour%-%latestkver%-t2-noble
+SET ver=Linux Mint 27 "Adrien" - %flavourcap% Edition
 
 ECHO.
 ECHO Downloading Part 1 for %ver%
