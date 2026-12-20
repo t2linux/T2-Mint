@@ -39,7 +39,7 @@ done
 
 echo >&2 "===]> Info: Create diskdefines... "
 cat <<EOF >"${IMAGE_PATH}"/README.diskdefines
-#define DISKNAME  Linux Mint T2 ${MINT_VERSION} "Zena" - amd64
+#define DISKNAME  Linux Mint T2 ${MINT_VERSION} "${MINT_CODENAME}" - amd64
 #define TYPE  binary
 #define TYPEbinary  1
 #define ARCH  amd64

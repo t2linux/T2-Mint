@@ -5,10 +5,11 @@ ROOT_PATH=$(pwd)
 WORKING_PATH=/root/work
 CHROOT_PATH="${WORKING_PATH}/chroot"
 IMAGE_PATH="${WORKING_PATH}/image"
-CODENAME=noble
+CODENAME=resolute
 FLAVOUR=$1
-MINT_VERSION=22.3
-KERNEL_VERSION=7.3.6
+MINT_VERSION=27
+MINT_CODENAME=Adrien
+KERNEL_VERSION=7.3.10
 PKGREL=1
 sed -i "s/KVER/${KERNEL_VERSION}/g" $(pwd)/files/chroot_build.sh
 sed -i "s/PREL/${PKGREL}/g" $(pwd)/files/chroot_build.sh
@@ -54,6 +55,7 @@ do
     ALTERNATIVE=${ALTERNATIVE} \\
     CODENAME=${CODENAME} \\
     MINT_VERSION=${MINT_VERSION} \\
+    MINT_CODENAME=${MINT_CODENAME} \\
     FLAVOUR=${FLAVOUR} \\
     ${ROOT_PATH}/01_build_file_system.sh
   "
@@ -68,6 +70,7 @@ do
     ALTERNATIVE=${ALTERNATIVE} \\
     CODENAME=${CODENAME} \\
     MINT_VERSION=${MINT_VERSION} \\
+    MINT_CODENAME=${MINT_CODENAME} \\
     FLAVOUR=${FLAVOUR} \\
     ${ROOT_PATH}/02_build_image.sh
   "
@@ -78,6 +81,7 @@ do
     CHROOT_PATH=${CHROOT_PATH}_${ALTERNATIVE} \\
     CODENAME=${CODENAME} \\
     MINT_VERSION=${MINT_VERSION} \\
+    MINT_CODENAME=${MINT_CODENAME} \\
     FLAVOUR=${FLAVOUR} \\
     ${ROOT_PATH}/03_prepare_iso.sh
   "
@@ -91,6 +95,7 @@ do
     ALTERNATIVE=${ALTERNATIVE} \\
     CODENAME=${CODENAME} \\
     MINT_VERSION=${MINT_VERSION} \\
+    MINT_CODENAME=${MINT_CODENAME} \\
     FLAVOUR=${FLAVOUR} \\
     ${ROOT_PATH}/04_create_iso.sh
   "

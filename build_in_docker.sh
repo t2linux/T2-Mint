@@ -2,7 +2,7 @@
 
 set -eu -o pipefail
 
-DOCKER_IMAGE=ubuntu:24.04
+DOCKER_IMAGE=ubuntu:26.04
 
 docker pull ${DOCKER_IMAGE}
 docker run \
