@@ -13,7 +13,16 @@ FOR /f "tokens=1,2 delims=-" %%a IN ("%latestkver%") DO (
   SET latestkver=%%a
 )
 
-SET downloads=%userprofile%\Downloads
+REM Ask Windows for the Downloads folder, which the user may have moved
+SET "downloads="
+FOR /f "usebackq delims=" %%D IN (`powershell -NoProfile -Command "(New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path"`) DO SET "downloads=%%D"
+IF NOT DEFINED downloads SET "downloads=%USERPROFILE%\Downloads"
+IF NOT EXIST "%downloads%\" (
+    ECHO Error: Downloads folder not found: "%downloads%"
+    ECHO Press any key to exit . . .
+    PAUSE>nul
+    EXIT /b 1
+)
 
 ECHO.
 ECHO Choose the flavour of Linux Mint you wish to install:
@@ -45,18 +54,18 @@ IF "%flavinput%"=="1" (
     )
 )
 
-SET iso=linuxmint-22.3-%flavour%-%latestkver%-t2-noble
-SET ver=Linux Mint 22.3 "Zena" - %flavourcap% Edition
+SET iso=linuxmint-27-%flavour%-%latestkver%-t2-resolute
+SET ver=Linux Mint 27 "Adrien" - %flavourcap% Edition
 
 ECHO.
 ECHO Downloading Part 1 for %ver%
 ECHO.
-curl -#L https://github.com/t2linux/T2-Mint/releases/download/%latest%/%iso%.iso.00 > %downloads%\%iso%.iso
+curl -#L https://github.com/t2linux/T2-Mint/releases/download/%latest%/%iso%.iso.00 > "%downloads%\%iso%.iso"
 
 ECHO.
 ECHO Downloading Part 2 for %ver%
 ECHO.
-curl -#L https://github.com/t2linux/T2-Mint/releases/download/%latest%/%iso%.iso.01 >> %downloads%\%iso%.iso
+curl -#L https://github.com/t2linux/T2-Mint/releases/download/%latest%/%iso%.iso.01 >> "%downloads%\%iso%.iso"
 
 curl -s -L https://github.com/t2linux/T2-Mint/releases/download/%latest%/sha256-%flavour% -o shafile.txt
 
@@ -75,14 +84,14 @@ FOR /f "tokens=1,2 delims= " %%a IN ("%actual_iso_chksum%") DO (
 ECHO.
 ECHO Verifying sha256 checksums
 
-FOR /f "tokens=1" %%i IN ('certutil -hashfile %downloads%\%iso%.iso SHA256 ^| findstr /v "hash"') DO (
+FOR /f "tokens=1" %%i IN ('certutil -hashfile "%downloads%\%iso%.iso" SHA256 ^| findstr /v "hash"') DO (
     SET "downloaded_iso_chksum=%%i"
 )
 
 IF "%actual_iso_chksum%" NEQ "%downloaded_iso_chksum%" (
     ECHO.
     ECHO Error: Failed to verify sha256 checksums of the ISO
-    DEL %downloads%\%iso%.iso
+    DEL "%downloads%\%iso%.iso"
     ECHO Press any key to exit . . .
     PAUSE>nul
     EXIT

@@ -30,16 +30,12 @@ echo >&2 "===]> Info: Create manifest... "
 # shellcheck disable=SC2016
 chroot "${CHROOT_PATH}" dpkg-query -W --showformat='${Package} ${Version}\n' |
   tee "${IMAGE_PATH}"/casper/filesystem.manifest
-cp -v "${IMAGE_PATH}"/casper/filesystem.manifest "${IMAGE_PATH}"/casper/filesystem.manifest-desktop
 
-REMOVE='ubiquity casper lupin-casper user-setup discover discover-data os-prober laptop-detect'
-for i in $REMOVE; do
-  sed -i "/${i}/d" "${IMAGE_PATH}"/casper/filesystem.manifest-desktop
-done
+mv "${ROOT_PATH}"/filesystem.manifest-remove "${IMAGE_PATH}"/casper/filesystem.manifest-remove
 
 echo >&2 "===]> Info: Create diskdefines... "
 cat <<EOF >"${IMAGE_PATH}"/README.diskdefines
-#define DISKNAME  Linux Mint T2 ${MINT_VERSION} "Zena" - amd64
+#define DISKNAME  Linux Mint T2 ${MINT_VERSION} "${MINT_CODENAME}" - amd64
 #define TYPE  binary
 #define TYPEbinary  1
 #define ARCH  amd64
