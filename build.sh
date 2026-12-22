@@ -1,4 +1,4 @@
-!/bin/bash
+#!/bin/bash
 
 set -eu -o pipefail
 
@@ -84,7 +84,7 @@ sleep 10 #Sometimes umount fails as mounts are busy.
 umount "${CHROOT_DIR}/dev/pts"
 umount "${CHROOT_DIR}/dev"
 umount "${CHROOT_DIR}/proc"
-umount "${CHROOT_DIR}/sys"
+umount "${CHROOT_DIR}/sys" || umount -l "${CHROOT_DIR}/sys"
 
 echo >&2 "===]> Info: Reset firmware flag for fresh boot... "
 rm -f "${CHROOT_DIR}/etc/get_apple_firmware_attempted" || true
@@ -105,9 +105,9 @@ echo >&2 "===]> Info: Creating iso ... "
 	$(pwd)/02_create_iso.sh"
 # split iso
 
-#ISO_SIZE=$(du -m "${OUTPUT_PATH}/${FLAVOUR}-${VER}-${KERNEL_VERSION}-t2-${CODENAME}.iso" | cut -f1)
+#ISO_SIZE=$(du -m "${OUTPUT_PATH}/linuxmint-${MINT_VERSION}-${FLAVOUR}-${KERNEL_VERSION}-t2-${CODENAME}.iso" | cut -f1)
 SPLIT_SIZE=2000M
-split -b "${SPLIT_SIZE}" -x "${OUTPUT_PATH}/${FLAVOUR}-${VER}-${KERNEL_VERSION}-t2-${CODENAME}.iso" "${OUTPUT_PATH}/${FLAVOUR}-${VER}-${KERNEL_VERSION}-t2-${CODENAME}.iso."
+split -b "${SPLIT_SIZE}" -x "${OUTPUT_PATH}/linuxmint-${MINT_VERSION}-${FLAVOUR}-${KERNEL_VERSION}-t2-${CODENAME}.iso" "${OUTPUT_PATH}/linuxmint-${MINT_VERSION}-${FLAVOUR}-${KERNEL_VERSION}-t2-${CODENAME}.iso."
 sha256sum "${OUTPUT_PATH}"/*.iso > "${OUTPUT_PATH}/sha256-${FLAVOUR}"
 
 
