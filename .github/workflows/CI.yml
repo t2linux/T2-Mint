@@ -7,7 +7,7 @@ on:
 jobs:
 
   Cinnamon:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -21,7 +21,9 @@ jobs:
           remove-codeql: 'true'
 
       - name: Build
-        run: sudo ./build.sh cinnamon
+        run: |
+          chmod +x ${{ github.workspace }}/build_in_docker.sh
+          ${{ github.workspace }}/build_in_docker.sh cinnamon
 
       - name: print sha256sum
         run: |
@@ -44,7 +46,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-Cinnamon
-          path: ${{ github.workspace }}/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-noble
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-noble
           archive: false
 
       - name: Instructions for putting it back together
@@ -56,6 +58,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-noble
 
       - name: Get the ISO script
         run: |
@@ -79,7 +82,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   MATE:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -93,7 +96,9 @@ jobs:
           remove-codeql: 'true'
 
       - name: Build
-        run: sudo ./build.sh mate
+        run: |
+          chmod +x ${{ github.workspace }}/build_in_docker.sh
+          ${{ github.workspace }}/build_in_docker.sh mate
 
       - name: print sha256sum
         run: |
@@ -116,7 +121,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-Mate
-          path: ${{ github.workspace }}/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-noble
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-noble
           archive: false
 
       - name: Instructions for putting it back together
@@ -128,6 +133,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-noble
 
       - name: Release
         if: github.ref == 'refs/heads/main'
@@ -143,7 +149,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   XFCE:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -157,7 +163,9 @@ jobs:
           remove-codeql: 'true'
 
       - name: Build
-        run: sudo ./build.sh xfce
+        run: |
+          chmod +x ${{ github.workspace }}/build_in_docker.sh
+          ${{ github.workspace }}/build_in_docker.sh xfce
 
       - name: print sha256sum
         run: |
@@ -180,7 +188,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-XFCE
-          path: ${{ github.workspace }}/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-noble.iso
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-noble.iso
           archive: false
 
       - name: Instructions for putting it back together
@@ -192,6 +200,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-noble.iso
 
       - name: Release
         if: github.ref == 'refs/heads/main'
