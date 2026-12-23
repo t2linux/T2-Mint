@@ -36,7 +36,7 @@ jobs:
         run: |
           VER=$(egrep ^KERNEL_VERSION build.sh|cut -d= -f2)
           MINTVER=$(egrep ^MINT_VERSION build.sh|cut -d= -f2)
-          REL=$(grep "PKGREL=\d*" build.sh | cut -d = -f2)
+          REL=$(grep -oP '^PKGREL=\K[0-9]+' build.sh)
           echo Version is $VER
           echo "kver=${VER}" >> $GITHUB_ENV
           echo "mintver=${MINTVER}" >> $GITHUB_ENV
@@ -111,7 +111,7 @@ jobs:
         run: |
           VER=$(egrep ^KERNEL_VERSION build.sh|cut -d= -f2)
           MINTVER=$(egrep ^MINT_VERSION build.sh|cut -d= -f2)
-          REL=$(grep "PKGREL=\d*" build.sh | cut -d = -f2)
+          REL=$(grep -oP '^PKGREL=\K[0-9]+' build.sh)
           echo Version is $VER
           echo "kver=${VER}" >> $GITHUB_ENV
           echo "mintver=${MINTVER}" >> $GITHUB_ENV
@@ -178,7 +178,7 @@ jobs:
         run: |
           VER=$(egrep ^KERNEL_VERSION build.sh|cut -d= -f2)
           MINTVER=$(egrep ^MINT_VERSION build.sh|cut -d= -f2)
-          REL=$(grep "PKGREL=\d*" build.sh | cut -d = -f2)
+          REL=$(grep -oP '^PKGREL=\K[0-9]+' build.sh)
           echo Version is $VER
           echo "kver=${VER}" >> $GITHUB_ENV
           echo "mintver=${MINTVER}" >> $GITHUB_ENV
@@ -227,7 +227,7 @@ jobs:
         run: |
           VER=$(egrep ^KERNEL_VERSION build.sh|cut -d= -f2)
           MINTVER=$(egrep ^MINT_VERSION build.sh|cut -d= -f2)
-          REL=$(grep "PKGREL=\d*" build.sh | cut -d = -f2)
+          REL=$(grep -oP '^PKGREL=\K[0-9]+' build.sh)
           echo Version is $VER
           echo "kver=${VER}" >> $GITHUB_ENV
           echo "mintver=${MINTVER}" >> $GITHUB_ENV
