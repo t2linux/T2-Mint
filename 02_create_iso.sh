@@ -33,19 +33,13 @@ mkdir -p "$(dirname "$ISO_IMAGE_OUTPUT")"
 xorriso -as mkisofs \
   -iso-level 3 \
   -full-iso9660-filenames \
-  -volid "T2-MINT-$(echo ${FLAVOUR} | tr '[a-z]' '[A-Z]')" \
-  -eltorito-boot boot/grub/i386-pc/eltorito.img \
+  -volid "T2-MINT-${FLAVOUR^^}" \
+  -append_partition 2 0xef "$ISO_WORK_DIR/EFI/efiboot.img" \
+  -appended_part_as_gpt \
+  -e '--interval:appended_partition_2:all::' \
   -no-emul-boot \
-  -boot-load-size 4 \
-  -boot-info-table \
-  -eltorito-alt-boot \
-  -eltorito-platform efi \
-  -eltorito-boot EFI/efiboot.img \
-  -no-emul-boot \
-  -isohybrid-gpt-basdat \
-  -isohybrid-apm-hfsplus \
-  -output ${ISO_IMAGE_OUTPUT} \
-  ${ISO_WORK_DIR}
+  -output "$ISO_IMAGE_OUTPUT" \
+  "$ISO_WORK_DIR"
 
 echo >&2 "===]> Info: Custom ISO creation process complete. Find the ISO at ${ISO_IMAGE_OUTPUT} ..."
 
