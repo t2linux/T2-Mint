@@ -46,7 +46,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-Cinnamon
-          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-noble
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-resolute.iso
           archive: false
 
       - name: Instructions for putting it back together
@@ -58,7 +58,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-noble
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-resolute.iso
 
       - name: Get the ISO script
         run: |
@@ -121,7 +121,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-Mate
-          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-noble
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-resolute.iso
           archive: false
 
       - name: Instructions for putting it back together
@@ -133,7 +133,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-noble
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-resolute.iso
 
       - name: Release
         if: github.ref == 'refs/heads/main'
@@ -188,7 +188,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ISO-XFCE
-          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-noble.iso
+          path: ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-resolute.iso
           archive: false
 
       - name: Instructions for putting it back together
@@ -200,7 +200,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-noble.iso
+          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-resolute.iso
 
       - name: Release
         if: github.ref == 'refs/heads/main'
