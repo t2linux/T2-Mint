@@ -31,7 +31,10 @@ echo >&2 "===]> Info: Create manifest... "
 chroot "${CHROOT_PATH}" dpkg-query -W --showformat='${Package} ${Version}\n' |
   tee "${IMAGE_PATH}"/casper/filesystem.manifest
 
+echo >&2 "===]> Info: Copy packages from ISO... "
 mv "${ROOT_PATH}"/filesystem.manifest-remove "${IMAGE_PATH}"/casper/filesystem.manifest-remove
+mv "${ROOT_PATH}"/dists "${IMAGE_PATH}"/dists
+mv "${ROOT_PATH}"/pool "${IMAGE_PATH}"/pool
 
 echo >&2 "===]> Info: Create diskdefines... "
 cat <<EOF >"${IMAGE_PATH}"/README.diskdefines

@@ -7,6 +7,8 @@ wget -q "https://pub.linuxmint.io/stable/${MINT_VERSION}/linuxmint-${MINT_VERSIO
 mount "linuxmint-${MINT_VERSION}-${FLAVOUR}-64bit.iso" /mnt
 cp /mnt/casper/filesystem.squashfs "${ROOT_PATH}"
 cp /mnt/casper/filesystem.manifest-remove "${ROOT_PATH}"
+cp -r /mnt/dists "${ROOT_PATH}"
+cp -r /mnt/pool "${ROOT_PATH}"
 unsquashfs "${ROOT_PATH}/filesystem.squashfs"
 mv squashfs-root "${CHROOT_PATH}"
 rm "${ROOT_PATH}"/filesystem.squashfs
