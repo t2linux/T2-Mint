@@ -58,7 +58,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-resolute.iso
+          sudo rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-cinnamon-${{ env.kver }}-t2-resolute.iso
 
       - name: Get the ISO script
         run: |
@@ -133,7 +133,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-resolute.iso
+          sudo rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-mate-${{ env.kver }}-t2-resolute.iso
 
       - name: Release
         if: github.ref == 'refs/heads/main'
@@ -200,7 +200,7 @@ jobs:
           cat livecd-${{ env.isotag }}-t2.z?? > cd.zip
           echo unzip cd.zip
           EOF
-          rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-resolute.iso
+          sudo rm ${{ github.workspace }}/output/linuxmint-${{ env.mintver }}-xfce-${{ env.kver }}-t2-resolute.iso
 
       - name: Release
         if: github.ref == 'refs/heads/main'
