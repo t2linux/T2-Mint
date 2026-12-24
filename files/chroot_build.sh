@@ -71,6 +71,10 @@ curl -s https://raw.githubusercontent.com/t2linux/wiki/refs/heads/master/docs/to
 
 systemctl enable get-apple-firmware.service
 
+echo >&2 "===]> Info: Update grub... "
+# Add Kernel Parameters to GRUB for Installed System
+sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash intel_iommu=on iommu=pt pm_async=off"/' /etc/default/grub
+
 echo >&2 "===]> Info: Cleanup the chroot environment... "
 
 truncate -s 0 /etc/machine-id || true
